@@ -1,5 +1,5 @@
 /* FHU Trawex: mehrere Fotos auf einmal auswählen, sortieren und entfernen.
- * Die Fotos hängen am Produkt-Entwurf und werden erst mit "Opublikuj"
+ * Die Fotos hängen am Produkt-Entwurf und werden erst mit "Zapisz"
  * gemeinsam mit dem Produkt in einem einzigen Schritt gespeichert.
  * Keine zweite Anmeldung. Verkleinern entfernt auch GPS-Daten.
  */
@@ -13,6 +13,12 @@
   var MAX_SIDE = 1600;
   var FOLDER = '/assets/uploads/';
   var previews = {}; // Vorschau für Fotos, die noch nicht online sind
+
+  // Gespeicherte, aber noch nicht veröffentlichte Fotos liegen erst auf GitHub.
+  function fromGitHub(event) {
+    var img = event.target, path = img.getAttribute('src');
+    if (path.indexOf(FOLDER) === 0) img.src = 'https://raw.githubusercontent.com/FHU-Trawex/fhu-trawex-website/main' + path;
+  }
 
   function paths(value) {
     if (!value) return [];
@@ -104,7 +110,7 @@
       this.setState({
         busy: false,
         error: errors.length > 0,
-        message: (added.length ? 'Dodano zdjęcia: ' + added.length + '. Kliknij „Opublikuj”, aby zapisać. ' : '') + errors.join(' '),
+        message: (added.length ? 'Dodano zdjęcia: ' + added.length + '. Kliknij „Zapisz” u góry. ' : '') + errors.join(' '),
       });
     },
 
@@ -123,7 +129,7 @@
           this.state.message || 'Pierwsze zdjęcie jest zdjęciem głównym.'),
         list.map(function (src, i) {
           return h('div', { key: src, 'data-photo': src, style: { display: 'flex', gap: '8px', alignItems: 'center', flexWrap: 'wrap', borderTop: '1px solid #ddd', padding: '8px 0' } },
-            h('img', { src: previews[src] || src, alt: 'Zdjęcie ' + (i + 1), style: { width: '96px', height: '72px', objectFit: 'contain', background: '#f1f3ef', borderRadius: '5px' } }),
+            h('img', { src: previews[src] || src, onError: fromGitHub, alt: 'Zdjęcie ' + (i + 1), style: { width: '96px', height: '72px', objectFit: 'contain', background: '#f1f3ef', borderRadius: '5px' } }),
             h('span', { style: { flex: '1 1 90px', fontSize: '14px' } }, i === 0 ? '1. Zdjęcie główne' : (i + 1) + '.'),
             h('button', { type: 'button', style: button, disabled: busy || i === 0, onClick: function () { self.move(i, -1); }, 'aria-label': 'Przesuń w górę' }, '↑'),
             h('button', { type: 'button', style: button, disabled: busy || i === list.length - 1, onClick: function () { self.move(i, 1); }, 'aria-label': 'Przesuń w dół' }, '↓'),

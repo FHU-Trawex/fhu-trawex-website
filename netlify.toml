@@ -1,6 +1,9 @@
 [build]
   command = "npm run build"
   publish = "."
+  # Nur Produkte/Fotos/Firmendaten gespeichert: nicht veröffentlichen (spart Credits).
+  # "Opublikuj stronę" ändert content/publish.yml und löst die Veröffentlichung aus.
+  ignore = "[ \"$CACHED_COMMIT_REF\" != \"$COMMIT_REF\" ] && git diff --quiet \"$CACHED_COMMIT_REF\" \"$COMMIT_REF\" -- . ':(exclude)content/products' ':(exclude)content/company.yml' ':(exclude)assets/uploads' || exit 1"
 
 [build.environment]
   NODE_VERSION = "22"

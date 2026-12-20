@@ -11,11 +11,13 @@ slug:
 collections:
   - name: machines
     label: Traktorki ogrodowe
+    description: 'Zmiany będą widoczne na stronie dopiero po kliknięciu „Opublikuj stronę” w menu „Publikacja strony”.'
     folder: content/products
     create: true
     extension: yml
     format: yaml
     identifier_field: model
+    summary: '{{brand}} {{model}}'
     slug: '{{brand}}-{{model}}'
     editor:
       preview: false
@@ -31,3 +33,39 @@ collections:
       - {label: Kolejność wyświetlania, name: order, widget: number, default: 100}
       - {label: Zdjęcia, name: images, widget: trawex_photos, required: false}
       - {label: Opis po polsku, name: description_pl, widget: text, hint: 'Tłumaczenia na niemiecki, angielski i ukraiński powstają automatycznie.'}
+  - name: settings
+    label: Dane firmy
+    delete: false
+    editor:
+      preview: false
+    files:
+      - name: company
+        label: Dane firmy i kontakt
+        file: content/company.yml
+        fields:
+          - {label: Telefon, name: phone, widget: string, required: false, hint: 'Na przykład 600 123 456. Numer z 9 cyframi można od razu wybrać na telefonie.'}
+          - {label: WhatsApp pod tym numerem, name: whatsapp, widget: boolean, required: false}
+          - {label: E-mail widoczny na stronie, name: email, widget: string, required: false}
+          - {label: Godziny otwarcia, name: opening_hours, widget: text, required: false, hint: 'Puste pole nie będzie widoczne na stronie.'}
+          - {label: Pełna nazwa firmy, name: legal_name, widget: string}
+          - {label: Imię i nazwisko właściciela, name: owner, widget: string, required: false}
+          - {label: Ulica i numer, name: street, widget: string, required: false}
+          - {label: Kod pocztowy, name: postal_code, widget: string}
+          - {label: Miejscowość, name: city, widget: string}
+          - {label: NIP, name: nip, widget: string, required: false}
+          - {label: REGON, name: regon, widget: string, required: false}
+          - {label: 'Oferujemy: dostawa w całej Polsce', name: delivery, widget: boolean, required: false}
+          - {label: 'Oferujemy: skup i wymiana używanych traktorków', name: buyback, widget: boolean, required: false}
+          - {label: 'Oferujemy: odbiór sprzętu do naprawy', name: pickup, widget: boolean, required: false}
+          - {label: Strona w przygotowaniu, name: in_preparation, widget: boolean, required: false, hint: 'Wyłącz dopiero przy oficjalnym starcie. Wtedy znikną ostrzeżenia, a strona będzie widoczna w Google.'}
+  - name: publication
+    label: Publikacja strony
+    delete: false
+    editor:
+      preview: false
+    files:
+      - name: publish
+        label: Opublikuj stronę
+        file: content/publish.yml
+        fields:
+          - {label: Publikacja, name: published_at, widget: trawex_publish, required: false}
