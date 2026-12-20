@@ -1,0 +1,7 @@
+{
+  "name": "fhu-trawex-website",
+  "version": "0.2.0",
+  "private": true,
+  "scripts": {"build": "node build.mjs"},
+  "dependencies": {"yaml": "^2.7.0"}
+}

@@ -1,0 +1,29 @@
+# Requires a GitHub repository and an OAuth authentication service before owner login works.
+backend:
+  name: github
+  repo: OWNER/REPOSITORY
+  branch: main
+media_folder: assets/uploads
+public_folder: /assets/uploads
+locale: pl
+collections:
+  - name: machines
+    label: Traktorki ogrodowe
+    folder: content/products
+    create: true
+    slug: '{{slug}}'
+    fields:
+      - {label: Marka, name: brand, widget: string}
+      - {label: Model, name: model, widget: string}
+      - {label: Cena (PLN), name: price, widget: number, required: false}
+      - {label: Rok produkcji, name: year, widget: number, required: false}
+      - {label: Motogodziny, name: hours, widget: number, required: false}
+      - {label: Kategoria, name: category, widget: string, required: false}
+      - {label: Status, name: status, widget: select, options: [{label: Dostępny, value: available}, {label: Sprzedany, value: sold}], default: available}
+      - {label: Widoczny na stronie, name: visible, widget: boolean, default: true}
+      - {label: Kolejność wyświetlania, name: order, widget: number, default: 100}
+      - {label: Zdjęcia, name: images, widget: list, field: {label: Zdjęcie, name: image, widget: image}, required: false}
+      - {label: Opis po polsku, name: description_pl, widget: text}
+      - {label: Beschreibung auf Deutsch, name: description_de, widget: text, required: false}
+      - {label: Description in English, name: description_en, widget: text, required: false}
+      - {label: Опис українською, name: description_uk, widget: text, required: false}
