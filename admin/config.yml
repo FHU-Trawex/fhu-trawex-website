@@ -11,6 +11,8 @@ collections:
     label: Traktorki ogrodowe
     folder: content/products
     create: true
+    extension: yml
+    format: yaml
     slug: '{{slug}}'
     fields:
       - {label: Marka, name: brand, widget: string}
