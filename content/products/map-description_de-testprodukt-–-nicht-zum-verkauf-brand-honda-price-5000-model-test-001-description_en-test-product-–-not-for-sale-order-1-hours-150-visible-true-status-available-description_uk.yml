@@ -1,6 +1,8 @@
+description_de: Testprodukt – nicht zum Verkauf.
 brand: Honda
 model: Test 001
 price: 5000
+description_en: Test product – not for sale.
 year: 2020
 hours: 150
 category: Traktorki ogrodowe
@@ -8,12 +10,12 @@ status: sold
 visible: true
 order: 1
 images:
-  - /assets/uploads/clker-free-vector-images-lawn-mower-311862_1920.png
+  - /assets/uploads/ray_shrewsberry-mowing-9903156_1920.png
   - /assets/uploads/mohamed_hassan-lawnmower-9600154_1920.png
+  - /assets/uploads/clker-free-vector-images-lawn-mower-311862_1920.png
   - /assets/uploads/clker-free-vector-images-lawn-mower-30441_1920.png
   - /assets/uploads/openclipart-vectors-lawnmower-155231_1920.png
-  - /assets/uploads/ray_shrewsberry-mowing-9903156_1920.png
-description_pl: Produkt testowe - nie na sprzedaz
-description_de: Testprodukt – nicht zum Verkauf.
-description_en: Test product – not for sale.
 description_uk: Тестовий товар – не для продажу.
+description_pl: Traktorek ogrodowy z koszem na trawę, w dobrym stanie. Silnik po
+  przeglądzie, nowe noże i nowy akumulator. Szerokość koszenia 102 cm, skrzynia
+  hydrostatyczna.
