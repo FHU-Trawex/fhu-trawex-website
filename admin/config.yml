@@ -1,4 +1,3 @@
-# Requires a GitHub repository and an OAuth authentication service before owner login works.
 backend:
   name: github
   repo: FHU-Trawex/fhu-trawex-website
@@ -6,6 +5,9 @@ backend:
 media_folder: assets/uploads
 public_folder: /assets/uploads
 locale: pl
+slug:
+  encoding: ascii
+  clean_accents: true
 collections:
   - name: machines
     label: Traktorki ogrodowe
@@ -13,7 +15,10 @@ collections:
     create: true
     extension: yml
     format: yaml
-    slug: '{{slug}}'
+    identifier_field: model
+    slug: '{{brand}}-{{model}}'
+    editor:
+      preview: false
     fields:
       - {label: Marka, name: brand, widget: string}
       - {label: Model, name: model, widget: string}
@@ -24,8 +29,5 @@ collections:
       - {label: Status, name: status, widget: select, options: [{label: Dostępny, value: available}, {label: Sprzedany, value: sold}], default: available}
       - {label: Widoczny na stronie, name: visible, widget: boolean, default: true}
       - {label: Kolejność wyświetlania, name: order, widget: number, default: 100}
-      - {label: Zdjęcia, name: images, widget: list, field: {label: Zdjęcie, name: image, widget: image}, required: false}
-      - {label: Opis po polsku, name: description_pl, widget: text}
-      - {label: Beschreibung auf Deutsch, name: description_de, widget: text, required: false}
-      - {label: Description in English, name: description_en, widget: text, required: false}
-      - {label: Опис українською, name: description_uk, widget: text, required: false}
+      - {label: Zdjęcia, name: images, widget: trawex_photos, required: false}
+      - {label: Opis po polsku, name: description_pl, widget: text, hint: 'Tłumaczenia na niemiecki, angielski i ukraiński powstają automatycznie.'}
